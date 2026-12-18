@@ -9,6 +9,8 @@ Indian + international esports news site. Plain HTML/CSS/JS — koi build step n
 - `style.css` — design
 - `app.js` — routing, search, filters, article page
 - `data/articles.js` — **saara content yahan hai** (articles, upcoming matches, tournament calendar)
+- `data/points.js` — BGMI/esports points tables
+- `points/` — points table pages (apne aap bante hain, haath se mat badlo)
 
 ## Naya article kaise daalein
 `data/articles.js` kholo, `ARTICLES` list mein ek object copy karo aur badlo:
@@ -20,6 +22,17 @@ Indian + international esports news site. Plain HTML/CSS/JS — koi build step n
 - `hi` / `en` — har bhasha ka `title`, `summary`, `body` (body = har paragraph ek string)
   - Agar ek hi bhasha mein likha hai to doosri chhod do: site wahi article dikhayegi aur
     upar note laga degi "sirf Hindi/English mein uplabdh". Article gayab nahi hoga.
+
+## Points table kaise daalein
+`data/points.js` kholo, TEMPLATE copy karo aur bharo:
+- `teams` — stage ki saari teams, naam har jagah bilkul same
+- `matches` — har match ke baad ek line: teams **jis order mein khatam huin** (1st sabse pehle) aur unke kills
+  `{ map: "Erangel", results: [["Team Soul", 12], ["GodLike", 8], ...] }`
+- Points, WWCD aur rank site khud ginti hai (BGMI standard: 1st=10, 2nd=6, 3rd=5, 4th=4, 5th=3, 6th=2, 7-8th=1, 1 kill=1).
+  Kisi tournament ka scoring alag ho to `scoring: { place: [...], kill: 1 }` do.
+- `updated` date har baar badlo, aur tournament khatam ho to `live: false`.
+- Page banega: `esportkhabar.com/points/<id>.html`. Sab tables: `esportkhabar.com/points/`
+- Sirf official stream/organiser ke result daalo aur `source` mein likho.
 
 ## Hindi / English toggle
 - Header ka `EN` / `हिं` button. Default Hindi; reader ki choice uske browser mein yaad rehti hai.

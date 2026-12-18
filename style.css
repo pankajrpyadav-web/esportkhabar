@@ -125,3 +125,20 @@ nav a.on,nav a:hover{background:rgba(0,0,0,.22)}
 .fb{background:var(--card);border-left:4px solid var(--sun);padding:10px 14px;font-size:15px;margin:8px 0}
 @media(max-width:700px){.search{width:auto;flex:1}}
 a.lang{display:inline-flex;align-items:center;justify-content:center;margin-left:auto}
+
+/* points table */
+.art.wide{max-width:900px}
+.tscroll{overflow-x:auto;margin:16px 0;border:1px solid var(--line);border-radius:8px}
+table.pt{border-collapse:collapse;width:100%;font-size:15px;font-variant-numeric:tabular-nums}
+.pt th,.pt td{padding:10px 8px;text-align:center;border-bottom:1px solid var(--line);white-space:nowrap}
+.pt th{background:var(--dark);color:#fff;font-size:13px;font-weight:700}
+.pt th span{font-weight:400;color:#c9ccd3}
+.pt .tm{text-align:start;font-weight:700;position:sticky;left:0;background:var(--bg)}
+.pt th.tm{background:var(--dark)}
+.pt .tot{font-weight:800;color:var(--red);font-size:17px}
+.pt tr.top3 td:first-child{color:#fff;background:var(--red);font-weight:800}
+.pt.small{font-size:13px}.pt.small td{padding:6px}
+.pmx summary{cursor:pointer;font-weight:700;color:var(--red);min-height:44px;display:flex;align-items:center}
+a.ev{color:inherit}
+a.ev .now,.art .now{background:var(--red);color:#fff;font-size:12px;padding:1px 6px;border-radius:3px;margin-left:6px}
+@media(max-width:480px){.pt th,.pt td{padding:9px 6px}table.pt{font-size:14px}}

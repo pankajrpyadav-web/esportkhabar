@@ -2,7 +2,7 @@
 // ---------- UI text in both languages ----------
 const T = {
   hi: {
-    home: 'होम', india: 'भारत', international: 'इंटरनेशनल', calendar: 'कैलेंडर', search: 'ख़बरें खोजें',
+    home: 'होम', india: 'भारत', international: 'इंटरनेशनल', calendar: 'कैलेंडर', points: 'पॉइंट्स टेबल', search: 'ख़बरें खोजें',
     top: 'टॉप ख़बरें', indSec: 'भारतीय ईस्पोर्ट्स', intlSec: 'इंटरनेशनल', upcoming: 'आने वाले टूर्नामेंट', latest: 'ताज़ा ख़बरें',
     all: 'सब देखें →', more: 'और पढ़ें', copy: 'लिंक कॉपी करें', copied: 'कॉपी हो गया', live: 'लाइव', to: 'से',
     empty: 'इस सेक्शन में अभी कोई लेख नहीं है।', notFound: 'लेख नहीं मिला।',
@@ -17,7 +17,7 @@ const T = {
     locale: 'hi-IN', switchTo: 'English में पढ़ें'
   },
   en: {
-    home: 'Home', india: 'India', international: 'International', calendar: 'Calendar', search: 'Search news',
+    home: 'Home', india: 'India', international: 'International', calendar: 'Calendar', points: 'Points table', search: 'Search news',
     top: 'Top stories', indSec: 'Indian esports', intlSec: 'International', upcoming: 'Upcoming tournaments', latest: 'Latest',
     all: 'See all →', more: 'Read more', copy: 'Copy link', copied: 'Copied', live: 'LIVE', to: 'to',
     empty: 'No articles in this section yet.', notFound: 'Article not found.',
