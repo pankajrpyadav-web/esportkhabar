@@ -45,6 +45,8 @@ const reg = r => t(r);
 // article text in the current language, falling back to the other one
 const L = a => a[lang] || a[lang === 'hi' ? 'en' : 'hi'];
 const isFallback = a => !a[lang];
+// every article has its own page (made by build.js), so Google can find it
+const pageUrl = a => (a[lang] ? lang : (lang === 'hi' ? 'en' : 'hi')) === 'hi' ? `/news/${a.id}.html` : `/en/news/${a.id}.html`;
 const auth = a => typeof a.author === 'string' ? a.author : (a.author[lang] || a.author.en || a.author.hi);
 const fmt = d => new Date(d + (d.length === 10 ? 'T00:00' : '')).toLocaleDateString(t('locale'), { day: 'numeric', month: 'short', year: 'numeric' });
 const fmtT = d => new Date(d).toLocaleString(t('locale'), { weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
@@ -90,8 +92,8 @@ function arena(color) {
 // lang attribute on text that is in the "other" language, so fonts and screen readers handle it
 const la = a => isFallback(a) ? ` lang="${lang === 'hi' ? 'en' : 'hi'}"` : '';
 const tag = a => `<span class="tag"><span class="r ${a.region}">${reg(a.region)}</span><span class="g">${esc(game(a.game).name)}</span></span>`;
-const card = a => `<a class="card" href="#a-${esc(a.id)}"><span class="thumb">${thumb(a)}</span><div style="margin-top:10px">${tag(a)}</div><div${la(a)}><h3>${esc(L(a).title)}</h3><p>${esc(L(a).summary)}</p></div><div class="meta">${fmt(a.date)} · ${esc(auth(a))}</div></a>`;
-const mini = a => `<a class="mini" href="#a-${esc(a.id)}"><span class="thumb">${thumb(a)}</span><div>${tag(a)}<h3${la(a)}>${esc(L(a).title)}</h3></div></a>`;
+const card = a => `<a class="card" href="${pageUrl(a)}"><span class="thumb">${thumb(a)}</span><div style="margin-top:10px">${tag(a)}</div><div${la(a)}><h3>${esc(L(a).title)}</h3><p>${esc(L(a).summary)}</p></div><div class="meta">${fmt(a.date)} · ${esc(auth(a))}</div></a>`;
+const mini = a => `<a class="mini" href="${pageUrl(a)}"><span class="thumb">${thumb(a)}</span><div>${tag(a)}<h3${la(a)}>${esc(L(a).title)}</h3></div></a>`;
 const secH = (title, cls, href) => `<div class="sec-h ${cls}"><h2>${title}</h2>${href ? `<a href="${href}">${t('all')}</a>` : ''}</div>`;
 
 function home() {
@@ -101,7 +103,7 @@ function home() {
   const rest = A.filter(a => a !== lead);
   const ind = A.filter(a => a.region === 'india' && a !== lead), intl = A.filter(a => a.region === 'international' && a !== lead);
   return `<section class="hero">
-    <a class="lead" href="#a-${esc(lead.id)}">${arena(game(lead.game).color)}<div class="txt">${tag(lead)}<div${la(lead)}><h1>${esc(L(lead).title)}</h1><p>${esc(L(lead).summary)}</p></div></div></a>
+    <a class="lead" href="${pageUrl(lead)}">${arena(game(lead.game).color)}<div class="txt">${tag(lead)}<div${la(lead)}><h1>${esc(L(lead).title)}</h1><p>${esc(L(lead).summary)}</p></div></div></a>
     ${rest.length ? `<div class="side"><h2>${t('top')}</h2>${rest.slice(0, 4).map(mini).join('')}</div>` : ''}
   </section>
   ${grid(t('indSec'), 'india', '#india', ind)}
@@ -130,19 +132,6 @@ function calList(evs) {
   }).join('')}</div>`;
 }
 
-function article(a) {
-  const more = A.filter(x => x !== a && (x.game === a.game || x.region === a.region)).slice(0, 3), c = L(a);
-  return `<article class="art"><a class="back" href="#${a.region}">← ${reg(a.region)}</a>
-    ${isFallback(a) ? `<p class="fb">${t('fallback')}</p>` : ''}
-    <div>${tag(a)}</div><div${la(a)}><h1>${esc(c.title)}</h1><p class="dek">${esc(c.summary)}</p></div>
-    <div class="meta">${esc(auth(a))} · ${fmt(a.date)}</div>
-    <div class="thumb">${thumb(a)}</div>
-    <div${la(a)}>${c.body.map(p => `<p class="b">${esc(p)}</p>`).join('')}</div>
-    <div class="share"><button class="btn red" id="copy">${t('copy')}</button>${!isFallback(a) && a[lang === 'hi' ? 'en' : 'hi'] ? `<button class="btn" id="swap">${t('switchTo')}</button>` : ''}<span id="copied" class="meta" aria-live="polite"></span></div>
-  </article>
-  ${more.length ? `<section class="sec">${secH(t('more'), a.region, '')}<div class="grid">${more.map(card).join('')}</div></section>` : ''}`;
-}
-
 function render() {
   const h = location.hash.slice(1) || 'home', term = q.value.trim().toLowerCase();
   let html, navKey = h;
@@ -151,8 +140,10 @@ function render() {
     const hits = A.filter(a => [a.hi, a.en].filter(Boolean).map(c => c.title + c.summary + c.body.join(' ')).join(' ').concat(game(a.game).name).toLowerCase().includes(term));
     html = listPage(`"${q.value.trim()}"`, t('results')(hits.length), hits); navKey = '';
   } else if (h.startsWith('a-')) {
+    // old #a-<id> links (shared before the article pages existed) go to the article's own page
     const a = A.find(x => x.id === h.slice(2));
-    html = a ? article(a) : `<p class="empty">${t('notFound')} <a class="back" href="#home">${t('home')}</a></p>`; navKey = a ? a.region : '';
+    if (a) { location.replace(pageUrl(a)); return; }
+    html = `<p class="empty">${t('notFound')} <a class="back" href="#home">${t('home')}</a></p>`; navKey = '';
   } else if (h === 'india') html = listPage(t('indTitle'), t('indSub'), A.filter(a => a.region === 'india'));
   else if (h === 'international') html = listPage(t('intlTitle'), t('intlSub'), A.filter(a => a.region === 'international'));
   else if (h === 'calendar') html = `<h1 class="pagetitle">${t('calTitle')}</h1><p class="pagesub">${t('calSub')}</p>${calList(window.EVENTS)}`;
@@ -160,10 +151,6 @@ function render() {
   else { html = home(); navKey = 'home'; }
   view.innerHTML = html;
   document.querySelectorAll('#nav a, #games a').forEach(l => l.classList.toggle('on', l.getAttribute('href') === '#' + (term ? '' : (h.startsWith('game-') ? h : navKey))));
-  const c = document.getElementById('copy');
-  if (c) c.addEventListener('click', async () => { const o = document.getElementById('copied'); try { await navigator.clipboard.writeText(location.href); o.textContent = t('copied'); } catch { o.textContent = location.href; } });
-  const sw = document.getElementById('swap');
-  if (sw) sw.addEventListener('click', () => setLang(lang === 'hi' ? 'en' : 'hi'));
 }
 
 // header, ticker and footer text that depends on language

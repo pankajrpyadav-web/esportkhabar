@@ -1,0 +1,28 @@
+# data/articles.js (ya build.js) save karte hi article pages, sitemap aur
+# home page ki list apne aap ban jaati hai. Koi galti ho to yahan "Actions" tab
+# mein laal X dikhega aur purani site chalti rahegi.
+name: Build article pages
+on:
+  push:
+    branches: [main]
+    paths: ['data/**', 'build.js', 'index.html', 'CNAME']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: build
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - run: node build.js
+      - name: Commit generated pages
+        run: |
+          git add -A news en sitemap.xml robots.txt index.html
+          if git diff --cached --quiet; then echo "Kuch nahi badla"; exit 0; fi
+          git config user.name "esportkhabar-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Article pages update"
+          git push

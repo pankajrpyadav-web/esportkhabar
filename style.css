@@ -124,3 +124,4 @@ nav a.on,nav a:hover{background:rgba(0,0,0,.22)}
 :lang(en){font-family:Inter,system-ui,sans-serif}
 .fb{background:var(--card);border-left:4px solid var(--sun);padding:10px 14px;font-size:15px;margin:8px 0}
 @media(max-width:700px){.search{width:auto;flex:1}}
+a.lang{display:inline-flex;align-items:center;justify-content:center;margin-left:auto}

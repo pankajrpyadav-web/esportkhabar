@@ -3,7 +3,9 @@
 Indian + international esports news site. Plain HTML/CSS/JS — koi build step nahi, koi server nahi.
 
 ## Files
-- `index.html` — page ka dhaancha
+- `index.html` — home page ka dhaancha
+- `build.js` — har article ka alag page, `sitemap.xml` aur `robots.txt` banata hai
+- `news/` (Hindi) aur `en/news/` (English) — article pages. **Haath se mat badlo**, ye apne aap bante hain
 - `style.css` — design
 - `app.js` — routing, search, filters, article page
 - `data/articles.js` — **saara content yahan hai** (articles, upcoming matches, tournament calendar)
@@ -27,14 +29,19 @@ Indian + international esports news site. Plain HTML/CSS/JS — koi build step n
 Sample content hata diya gaya hai. `data/articles.js` mein ek khaali TEMPLATE comment hai — use copy karke asli articles daalo.
 Khaali `MATCHES` / `EVENTS` hon to ticker chhup jaata hai aur calendar "abhi koi tournament nahi" dikhata hai.
 
-## Free mein live kaise karein
-1. GitHub pe naya repo banao, ye 4 files upload karo.
-2. Repo → Settings → Pages → Branch: `main` → Save. 1-2 minute mein site live.
-   (Ya Netlify/Cloudflare Pages pe folder drag-and-drop.)
-3. Apna domain (~₹800–1,000/saal for .in/.com) baad mein jodo.
+## Article daalne ke baad kya hota hai
+GitHub par `data/articles.js` save (commit) karte hi `.github/workflows/build.yml` chalta hai:
+article pages, sitemap aur home page ki list 1-2 minute mein apne aap update ho jaati hai.
+- Galti ho (id do baar, date galat format, title missing) to repo ke **Actions** tab mein laal X dikhega
+  aur wajah Hindi/Hinglish mein likhi hogi. Tab tak purani site chalti rehti hai.
+- Computer par kaam kar rahe ho to `node build.js` khud bhi chala sakte ho.
+
+## Google mein laane ke liye (ek baar)
+1. search.google.com/search-console par `esportkhabar.com` jodo (Domain property, DNS TXT record se verify).
+2. Sitemaps mein `sitemap.xml` submit karo.
 
 ## Limitations (seedhi baat)
 - Do bhasha = har article do baar likhna. Mehnat double hai — sirf woh articles translate karo jo chal rahe hain.
 - Har article ke liye file edit karni padegi — daily 5+ articles ke liye yeh slow hai.
-- SEO kamzor hai: content JavaScript se render hota hai aur har article ka alag URL/meta nahi hai.
-  Google traffic chahiye to agla step: WordPress, ya Astro/Hugo + Decap CMS.
+- Har article ka alag URL, title, description aur NewsArticle data hai, lekin images nahi hain.
+  Google Discover/News ke liye har article mein asli photo (1200px+ chaudi) chahiye hogi.

@@ -1,0 +1,172 @@
+// ============================================================
+//  build.js — har article ka alag HTML page banata hai (Google ke liye).
+//  Chalane ki zaroorat nahi: GitHub par data/articles.js save karte hi
+//  GitHub Action (.github/workflows/build.yml) ise khud chala deta hai.
+//  Haath se chalana ho to:  node build.js
+//
+//  Banta kya hai:
+//    news/<id>.html       — Hindi page (ya jo bhasha ho)
+//    en/news/<id>.html    — English page
+//    sitemap.xml, robots.txt
+//    index.html ke andar articles ki list (bina JavaScript ke bhi dikhe)
+// ============================================================
+const fs = require('fs');
+const path = require('path');
+
+const SITE = 'https://' + fs.readFileSync(path.join(__dirname, 'CNAME'), 'utf8').trim();
+global.window = {};
+require('./data/articles.js');
+const G = window.GAMES;
+const A = [...window.ARTICLES].sort((x, y) => y.date.localeCompare(x.date));
+
+// ---------- checks: galti ho to build ruk jaaye, site na toote ----------
+const seen = new Set();
+for (const a of A) {
+  const where = `Article "${a.id}"`;
+  if (!/^[a-z0-9-]+$/.test(a.id || '')) throw new Error(`${where}: id mein sirf chhote letters, number aur - chalenge`);
+  if (seen.has(a.id)) throw new Error(`${where}: yeh id do baar hai`);
+  seen.add(a.id);
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(a.date || '')) throw new Error(`${where}: date "YYYY-MM-DD" format mein do`);
+  if (!['india', 'international'].includes(a.region)) throw new Error(`${where}: region "india" ya "international" hona chahiye`);
+  if (!a.hi && !a.en) throw new Error(`${where}: hi ya en mein se kam se kam ek bhasha chahiye`);
+  for (const l of ['hi', 'en']) if (a[l]) {
+    const c = a[l];
+    if (!c.title || !c.summary || !Array.isArray(c.body) || !c.body.length) throw new Error(`${where} (${l}): title, summary aur body teeno chahiye`);
+  }
+}
+
+const T = {
+  hi: { home: 'होम', india: 'भारत', international: 'इंटरनेशनल', calendar: 'कैलेंडर', more: 'और पढ़ें', switchTo: 'English में पढ़ें',
+        tagline: 'भारतीय और इंटरनेशनल ईस्पोर्ट्स की ख़बरें, एक जगह।', sections: 'सेक्शन', games: 'गेम्स', latest: 'ताज़ा ख़बरें',
+        only: 'यह लेख अभी सिर्फ़ हिंदी में उपलब्ध है।', locale: 'hi-IN', site: 'EsportKhabar — भारतीय और इंटरनेशनल ईस्पोर्ट्स न्यूज़' },
+  en: { home: 'Home', india: 'India', international: 'International', calendar: 'Calendar', more: 'Read more', switchTo: 'हिंदी में पढ़ें',
+        tagline: 'Indian and international esports news, in one place.', sections: 'Sections', games: 'Games', latest: 'Latest',
+        only: 'This article is only available in English for now.', locale: 'en-IN', site: 'EsportKhabar — Indian and international esports news' }
+};
+
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const game = k => G[k] || G.other;
+const fmt = (d, l) => new Date(d + 'T00:00:00').toLocaleDateString(T[l].locale, { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'Asia/Kolkata' });
+const auth = (a, l) => typeof a.author === 'string' ? a.author : (a.author[l] || a.author.en || a.author.hi);
+// URL of an article in a language (null if that language is missing)
+const url = (a, l) => a[l] ? (l === 'hi' ? `/news/${a.id}.html` : `/en/news/${a.id}.html`) : null;
+// the language a page is shown in when the requested one is missing
+const pick = (a, l) => a[l] ? l : (l === 'hi' ? 'en' : 'hi');
+const href = (a, l) => url(a, pick(a, l));
+
+// same thumbnail as app.js, so cards look identical with or without JS
+const seed = s => { let h = 2166136261; for (const c of s) h = Math.imul(h ^ c.charCodeAt(0), 16777619); return () => ((h = Math.imul(h ^ (h >>> 15), 2246822507) >>> 0) / 4294967296); };
+function thumb(a) {
+  const g = game(a.game), r = seed(a.id), id = 'g' + a.id.replace(/\W/g, '');
+  const shapes = Array.from({ length: 6 }, () => {
+    const x = r() * 320, y = r() * 200, s = 20 + r() * 90;
+    return `<polygon points="${x},${y - s} ${x + s},${y} ${x},${y + s} ${x - s},${y}" fill="#fff" opacity="${(0.04 + r() * 0.08).toFixed(2)}"/>`;
+  }).join('');
+  return `<svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice" role="img" aria-label="${esc(g.name)}"><defs><linearGradient id="${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${g.color}"/><stop offset="1" stop-color="#14151a"/></linearGradient></defs><rect width="320" height="200" fill="url(#${id})"/>${shapes}<path d="M0 200 L120 120 L200 160 L320 90 L320 200Z" fill="#000" opacity=".25"/><text x="16" y="184" fill="#fff" font-family="Barlow Condensed,Impact,sans-serif" font-weight="800" font-size="34" opacity=".9">${esc(g.name.toUpperCase())}</text></svg>`;
+}
+const tag = (a, l) => `<span class="tag"><span class="r ${a.region}">${T[l][a.region]}</span><span class="g">${esc(game(a.game).name)}</span></span>`;
+const card = (a, l) => { const p = pick(a, l), c = a[p]; return `<a class="card" href="${href(a, l)}"><span class="thumb">${thumb(a)}</span><div style="margin-top:10px">${tag(a, l)}</div><div lang="${p}"><h3>${esc(c.title)}</h3><p>${esc(c.summary)}</p></div><div class="meta">${fmt(a.date, l)} · ${esc(auth(a, l))}</div></a>`; };
+
+const FONTS = '<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;800&family=Mukta:wght@400;600;800&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">';
+const ICON = `<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%276%27 fill=%27%23e4002b%27/%3E%3Ctext x=%2716%27 y=%2723%27 text-anchor=%27middle%27 font-family=%27Arial Black,sans-serif%27 font-size=%2718%27 fill=%27%23fff%27%3EEK%3C/text%3E%3C/svg%3E">`;
+const used = Object.keys(G).filter(k => A.some(a => a.game === k));
+
+function page(a, l) {
+  const c = a[l], other = l === 'hi' ? 'en' : 'hi', t = T[l];
+  const canon = SITE + url(a, l), alt = url(a, other);
+  const more = A.filter(x => x !== a && (x.game === a.game || x.region === a.region)).slice(0, 3);
+  const ld = {
+    '@context': 'https://schema.org', '@type': 'NewsArticle', headline: c.title.slice(0, 110), description: c.summary,
+    datePublished: a.date + 'T00:00:00+05:30', dateModified: (a.updated || a.date) + 'T00:00:00+05:30', inLanguage: l,
+    mainEntityOfPage: canon, author: { '@type': 'Organization', name: auth(a, l) },
+    publisher: { '@type': 'Organization', name: 'EsportKhabar', url: SITE + '/' }
+  };
+  // lang link also saves the reader's choice for the home page (same key as app.js)
+  const langLink = alt
+    ? `<a class="lang" href="${alt}" hreflang="${other}" onclick="try{localStorage.setItem('lang','${other}')}catch(e){}">${l === 'hi' ? 'EN' : 'हिं'}</a>`
+    : '';
+  return `<!DOCTYPE html>
+<html lang="${l}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>${esc(c.title)} | EsportKhabar</title>
+<meta name="description" content="${esc(c.summary)}">
+<link rel="canonical" href="${canon}">
+<link rel="alternate" hreflang="${l}" href="${canon}">
+${alt ? `<link rel="alternate" hreflang="${other}" href="${SITE + alt}">\n` : ''}<meta property="og:type" content="article">
+<meta property="og:site_name" content="EsportKhabar">
+<meta property="og:title" content="${esc(c.title)}">
+<meta property="og:description" content="${esc(c.summary)}">
+<meta property="og:url" content="${canon}">
+<meta property="article:published_time" content="${a.date}">
+<meta name="twitter:card" content="summary">
+${ICON}
+${FONTS}
+<link rel="stylesheet" href="/style.css">
+<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script>
+</head>
+<body>
+<header class="top">
+  <div class="wrap bar">
+    <a class="logo" href="/" aria-label="EsportKhabar home">ESPORT<span>KHABAR</span></a>
+    <nav class="scroll"><a href="/#home">${t.home}</a><a href="/#india"${a.region === 'india' ? ' class="on"' : ''}>${t.india}</a><a href="/#international"${a.region === 'international' ? ' class="on"' : ''}>${t.international}</a><a href="/#calendar">${t.calendar}</a></nav>
+    ${langLink}
+  </div>
+  <div class="games"><div class="wrap scroll">${used.map(k => `<a href="/#game-${k}"${k === a.game ? ' class="on"' : ''}><i style="background:${G[k].color}"></i>${esc(G[k].name)}</a>`).join('')}</div></div>
+</header>
+<main class="wrap">
+<article class="art">
+  <a class="back" href="/#${a.region}">← ${t[a.region]}</a>
+  ${alt ? '' : `<p class="fb">${t.only}</p>`}
+  <div>${tag(a, l)}</div>
+  <h1>${esc(c.title)}</h1>
+  <p class="dek">${esc(c.summary)}</p>
+  <div class="meta">${esc(auth(a, l))} · <time datetime="${a.date}">${fmt(a.date, l)}</time></div>
+  <div class="thumb">${thumb(a)}</div>
+  ${c.body.map(p => `<p class="b">${esc(p)}</p>`).join('\n  ')}
+  ${alt ? `<div class="share"><a class="btn" href="${alt}" hreflang="${other}" onclick="try{localStorage.setItem('lang','${other}')}catch(e){}">${t.switchTo}</a></div>` : ''}
+</article>
+${more.length ? `<section class="sec"><div class="sec-h ${a.region}"><h2>${t.more}</h2></div><div class="grid">${more.map(x => card(x, l)).join('')}</div></section>` : ''}
+</main>
+<footer class="foot">
+  <div class="wrap fgrid">
+    <div><a class="logo" href="/" aria-label="EsportKhabar home">ESPORT<span>KHABAR</span></a><p>${t.tagline}</p></div>
+    <div><h4>${t.sections}</h4><a href="/#india">${t.india}</a><a href="/#international">${t.international}</a><a href="/#calendar">${t.calendar}</a></div>
+    <div><h4>${t.games}</h4>${used.map(k => `<a href="/#game-${k}">${esc(G[k].name)}</a>`).join('')}</div>
+  </div>
+  <p class="wrap fine">© EsportKhabar</p>
+</footer>
+</body>
+</html>
+`;
+}
+
+// ---------- write article pages (old ones of deleted articles are removed) ----------
+for (const dir of ['news', 'en/news']) {
+  fs.mkdirSync(path.join(__dirname, dir), { recursive: true });
+  for (const f of fs.readdirSync(path.join(__dirname, dir))) if (f.endsWith('.html')) fs.unlinkSync(path.join(__dirname, dir, f));
+}
+let pages = 0;
+for (const a of A) for (const l of ['hi', 'en']) if (a[l]) {
+  fs.writeFileSync(path.join(__dirname, url(a, l).slice(1)), page(a, l));
+  pages++;
+}
+
+// ---------- article list inside index.html (crawlers and no-JS readers see real links) ----------
+const idxPath = path.join(__dirname, 'index.html');
+const idx = fs.readFileSync(idxPath, 'utf8');
+const list = A.length
+  ? `<h1 class="pagetitle">${T.hi.latest}</h1><div class="grid">${A.slice(0, 30).map(a => card(a, 'hi')).join('')}</div>`
+  : '<p>Loading…</p>';
+const START = '<!--STATIC-->', END = '<!--/STATIC-->';
+if (!idx.includes(START)) throw new Error('index.html mein <!--STATIC--> marker nahi mila');
+fs.writeFileSync(idxPath, idx.replace(new RegExp(`${START}[\\s\\S]*?${END}`), `${START}${list}${END}`));
+
+// ---------- sitemap + robots ----------
+const urls = [`  <url><loc>${SITE}/</loc></url>`];
+for (const a of A) for (const l of ['hi', 'en']) if (a[l]) urls.push(`  <url><loc>${SITE + url(a, l)}</loc><lastmod>${a.updated || a.date}</lastmod></url>`);
+fs.writeFileSync(path.join(__dirname, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.join('\n')}\n</urlset>\n`);
+fs.writeFileSync(path.join(__dirname, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${SITE}/sitemap.xml\n`);
+
+console.log(`OK: ${A.length} articles, ${pages} pages, sitemap me ${urls.length} URLs`);
