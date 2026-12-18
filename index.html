@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EsportKhabar — Indian aur international esports news</title>
+<meta name="description" content="EsportKhabar: BGMI, Valorant, Free Fire, CS2 aur duniya bhar ke esports ki taaza khabrein — Hindi aur English mein.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%276%27 fill=%27%23e4002b%27/%3E%3Ctext x=%2716%27 y=%2723%27 text-anchor=%27middle%27 font-family=%27Arial Black,sans-serif%27 font-size=%2718%27 fill=%27%23fff%27%3EEK%3C/text%3E%3C/svg%3E">
+<meta name="claude:search" content="EsportKhabar, an esports news website covering Indian and international esports: BGMI, Valorant, CS2, Free Fire, League of Legends and Dota 2. Readers switch between Hindi and English, browse top stories, filter by region or game, search articles, read full stories, and check upcoming matches and a tournament calendar. Bold red and dark magazine look with an illustrated arena hero, like a sports news portal.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;800&family=Mukta:wght@400;600;800&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap bar">
+    <a class="logo" href="#home" aria-label="EsportKhabar home">ESPORT<span>KHABAR</span></a>
+    <nav class="scroll" id="nav">
+      <a href="#home" data-t="home">Home</a>
+      <a href="#india" data-t="india">India</a>
+      <a href="#international" data-t="international">International</a>
+      <a href="#calendar" data-t="calendar">Calendar</a>
+    </nav>
+    <label class="search"><span class="sr">Search</span><input id="q" type="search" placeholder="Search news"></label>
+    <button id="lang" class="lang" type="button">EN</button>
+  </div>
+  <div class="games"><div class="wrap scroll" id="games"></div></div>
+</header>
+
+<div class="ticker"><div class="wrap scroll" id="ticker"></div></div>
+
+<main id="view" class="wrap"><p>Loading…</p></main>
+
+<footer class="foot">
+  <div class="wrap fgrid">
+    <div>
+      <a class="logo" href="#home" aria-label="EsportKhabar home">ESPORT<span>KHABAR</span></a>
+      <p data-t="tagline"></p>
+    </div>
+    <div><h4 data-t="sections"></h4><a href="#india" data-t="india"></a><a href="#international" data-t="international"></a><a href="#calendar" data-t="calendar"></a></div>
+    <div><h4 data-t="games"></h4><div id="fgames"></div></div>
+  </div>
+  <p class="wrap fine" data-t="fine"></p>
+</footer>
+
+<script src="data/articles.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
