@@ -10,10 +10,10 @@ const T = {
     intlTitle: 'इंटरनेशनल ईस्पोर्ट्स', intlSub: 'ग्लोबल टूर्नामेंट, ट्रांसफ़र और नतीजे।',
     calTitle: 'टूर्नामेंट कैलेंडर', calSub: 'भारत और दुनिया के आने वाले इवेंट।',
     gameSub: n => `${n} की सारी ख़बरें।`, results: n => `${n} नतीजे`,
-    sample: 'सैंपल कंटेंट — टीमें और टूर्नामेंट काल्पनिक हैं।',
+    soon: 'पहली ख़बरें जल्द आ रही हैं।', noEvents: 'अभी कोई टूर्नामेंट लिस्ट नहीं है।',
     fallback: 'यह लेख अभी सिर्फ़ अंग्रेज़ी में उपलब्ध है।',
     tagline: 'भारतीय और इंटरनेशनल ईस्पोर्ट्स की ख़बरें, एक जगह।', sections: 'सेक्शन', games: 'गेम्स',
-    fine: 'इस डेमो के सभी लेख, टीमें और मैच सैंपल हैं। असली कंटेंट डालने के लिए data/articles.js एडिट करें।',
+    fine: '© EsportKhabar',
     locale: 'hi-IN', switchTo: 'English में पढ़ें'
   },
   en: {
@@ -25,10 +25,10 @@ const T = {
     intlTitle: 'International esports', intlSub: 'Global tournaments, transfers and results.',
     calTitle: 'Tournament calendar', calSub: 'Upcoming events in India and around the world.',
     gameSub: n => `All ${n} news.`, results: n => `${n} result${n === 1 ? '' : 's'}`,
-    sample: 'Sample content — teams and tournaments are fictional.',
+    soon: 'First stories coming soon.', noEvents: 'No tournaments listed yet.',
     fallback: 'This article is only available in Hindi for now.',
     tagline: 'Indian and international esports news, in one place.', sections: 'Sections', games: 'Games',
-    fine: 'All articles, teams and matches in this demo are samples. Edit data/articles.js to add real content.',
+    fine: '© EsportKhabar',
     locale: 'en-IN', switchTo: 'हिंदी में पढ़ें'
   }
 };
@@ -78,11 +78,9 @@ function arena(color) {
     <g class="beam" style="animation-delay:-3s"><polygon points="650,0 680,0 760,420 520,420" fill="url(#beam)"/></g>
     <rect x="250" y="40" width="320" height="170" rx="6" fill="#1b1d24" stroke="${color}" stroke-width="4"/>
     <rect x="262" y="52" width="296" height="146" fill="${color}" opacity=".25"/>
-    <text x="410" y="140" text-anchor="middle" fill="#fff" font-family="Barlow Condensed,sans-serif" font-weight="800" font-size="54">GRAND FINAL</text>
+    <text x="410" y="140" text-anchor="middle" fill="#fff" font-family="Barlow Condensed,sans-serif" font-weight="800" font-size="48">ESPORTKHABAR</text>
     <rect x="90" y="250" width="200" height="110" rx="4" fill="#1b1d24" stroke="#ff9f1c" stroke-width="3"/>
     <rect x="530" y="250" width="200" height="110" rx="4" fill="#1b1d24" stroke="#19b6e0" stroke-width="3"/>
-    <text x="190" y="315" text-anchor="middle" fill="#ff9f1c" font-family="Barlow Condensed,sans-serif" font-weight="800" font-size="44">13</text>
-    <text x="630" y="315" text-anchor="middle" fill="#19b6e0" font-family="Barlow Condensed,sans-serif" font-weight="800" font-size="44">11</text>
     <path d="M60 400 H760 L800 440 H20Z" fill="#20222b"/>
     <g fill="#e4002b">${[120,170,220,600,650,700].map(x => `<rect x="${x}" y="372" width="30" height="28" rx="3"/>`).join('')}</g>
     <g fill="#050608">${crowd}</g>
@@ -95,18 +93,19 @@ const tag = a => `<span class="tag"><span class="r ${a.region}">${reg(a.region)}
 const card = a => `<a class="card" href="#a-${esc(a.id)}"><span class="thumb">${thumb(a)}</span><div style="margin-top:10px">${tag(a)}</div><div${la(a)}><h3>${esc(L(a).title)}</h3><p>${esc(L(a).summary)}</p></div><div class="meta">${fmt(a.date)} · ${esc(auth(a))}</div></a>`;
 const mini = a => `<a class="mini" href="#a-${esc(a.id)}"><span class="thumb">${thumb(a)}</span><div>${tag(a)}<h3${la(a)}>${esc(L(a).title)}</h3></div></a>`;
 const secH = (title, cls, href) => `<div class="sec-h ${cls}"><h2>${title}</h2>${href ? `<a href="${href}">${t('all')}</a>` : ''}</div>`;
-const SAMPLE = () => `<p class="note">${t('sample')}</p>`;
 
 function home() {
+  if (!A.length) return `<p class="empty">${t('soon')}</p>${window.EVENTS.length ? `<section class="sec">${secH(t('upcoming'), '', '#calendar')}${calList(window.EVENTS.slice(0, 3))}</section>` : ''}`;
   const feat = A.filter(a => a.featured), lead = feat[0] || A[0];
+  const grid = (title, cls, href, items) => items.length ? `<section class="sec">${secH(title, cls, href)}<div class="grid">${items.slice(0, 4).map(card).join('')}</div></section>` : '';
   const rest = A.filter(a => a !== lead);
   const ind = A.filter(a => a.region === 'india' && a !== lead), intl = A.filter(a => a.region === 'international' && a !== lead);
   return `<section class="hero">
     <a class="lead" href="#a-${esc(lead.id)}">${arena(game(lead.game).color)}<div class="txt">${tag(lead)}<div${la(lead)}><h1>${esc(L(lead).title)}</h1><p>${esc(L(lead).summary)}</p></div></div></a>
-    <div class="side"><h2>${t('top')}</h2>${rest.slice(0, 4).map(mini).join('')}${SAMPLE()}</div>
+    ${rest.length ? `<div class="side"><h2>${t('top')}</h2>${rest.slice(0, 4).map(mini).join('')}</div>` : ''}
   </section>
-  <section class="sec">${secH(t('indSec'), 'india', '#india')}<div class="grid">${ind.slice(0, 4).map(card).join('')}</div></section>
-  <section class="sec">${secH(t('intlSec'), 'international', '#international')}<div class="grid">${intl.slice(0, 4).map(card).join('')}</div></section>
+  ${grid(t('indSec'), 'india', '#india', ind)}
+  ${grid(t('intlSec'), 'international', '#international', intl)}
   <section class="sec split">
     <div>${secH(t('upcoming'), '', '#calendar')}${calList(window.EVENTS.slice(0, 3))}</div>
     <div>${secH(t('latest'), '', '')}<div class="list">${A.slice(0, 5).map(mini).join('')}</div></div>
@@ -119,6 +118,7 @@ function listPage(title, sub, items) {
 }
 
 function calList(evs) {
+  if (!evs.length) return `<p class="empty">${t('noEvents')}</p>`;
   const td = today();
   return `<div class="cal">${evs.map(e => {
     const g = game(e.game), s = new Date(e.start), en = new Date(e.end), n = new Date(td);
@@ -155,7 +155,7 @@ function render() {
     html = a ? article(a) : `<p class="empty">${t('notFound')} <a class="back" href="#home">${t('home')}</a></p>`; navKey = a ? a.region : '';
   } else if (h === 'india') html = listPage(t('indTitle'), t('indSub'), A.filter(a => a.region === 'india'));
   else if (h === 'international') html = listPage(t('intlTitle'), t('intlSub'), A.filter(a => a.region === 'international'));
-  else if (h === 'calendar') html = `<h1 class="pagetitle">${t('calTitle')}</h1><p class="pagesub">${t('calSub')}</p>${calList(window.EVENTS)}${SAMPLE()}`;
+  else if (h === 'calendar') html = `<h1 class="pagetitle">${t('calTitle')}</h1><p class="pagesub">${t('calSub')}</p>${calList(window.EVENTS)}`;
   else if (h.startsWith('game-') && G[h.slice(5)]) { const k = h.slice(5); html = listPage(G[k].name, t('gameSub')(G[k].name), A.filter(a => a.game === k)); }
   else { html = home(); navKey = 'home'; }
   view.innerHTML = html;
@@ -174,6 +174,7 @@ function chrome() {
   lb.textContent = lang === 'hi' ? 'EN' : 'हिं';
   lb.setAttribute('aria-label', t('switchTo'));
   lb.title = t('switchTo');
+  document.querySelector('.ticker').hidden = !window.MATCHES.length;
   document.getElementById('ticker').innerHTML = window.MATCHES.map(m => `<div class="match"><span class="dot" style="background:${game(m.game).color}"></span><span><b>${esc(m.a)}</b> vs <b>${esc(m.b)}</b></span><span>${esc(game(m.game).name)} · ${esc(m.event)}</span><small>${fmtT(m.when)} · ${reg(m.region)}</small></div>`).join('');
 }
 

@@ -24,7 +24,8 @@ Indian + international esports news site. Plain HTML/CSS/JS — koi build step n
 - Menu, buttons, dates (हिंदी mahine) sab badalte hain. Team/tournament names dono mein same.
 - UI ke shabd badalne hain to `app.js` ke upar `T.hi` / `T.en` mein.
 
-**Saare existing articles SAMPLE hain (kaalpanik teams). Live karne se pehle hata do.**
+Sample content hata diya gaya hai. `data/articles.js` mein ek khaali TEMPLATE comment hai — use copy karke asli articles daalo.
+Khaali `MATCHES` / `EVENTS` hon to ticker chhup jaata hai aur calendar "abhi koi tournament nahi" dikhata hai.
 
 ## Free mein live kaise karein
 1. GitHub pe naya repo banao, ye 4 files upload karo.
