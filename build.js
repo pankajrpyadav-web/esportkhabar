@@ -178,10 +178,24 @@ const tables = P.map(pt => {
   pseen.add(pt.id);
   if (!pt.title || !pt.title.hi) throw new Error(`${where}: title.hi chahiye`);
   if (!/^\d{4}-\d{2}-\d{2}$/.test(pt.updated || '')) throw new Error(`${where}: updated "YYYY-MM-DD" format mein do`);
-  if (!Array.isArray(pt.teams) || !pt.teams.length) throw new Error(`${where}: teams ki list chahiye`);
-  if (new Set(pt.teams).size !== pt.teams.length) throw new Error(`${where}: teams list mein ek naam do baar hai`);
+  if (pt.teams && new Set(pt.teams).size !== pt.teams.length) throw new Error(`${where}: teams list mein ek naam do baar hai`);
   const sc = pt.scoring || STD;
-  const row = Object.fromEntries(pt.teams.map(n => [n, { name: n, place: 0, kills: 0, wwcd: 0, played: 0, per: [] }]));
+  // Sirf overall totals mile hon (har match ka data nahi): standings mode
+  if (pt.standings) {
+    if (!Array.isArray(pt.standings) || !pt.standings.length) throw new Error(`${where}: standings khaali hai`);
+    const names = new Set();
+    const rows = pt.standings.map(([name, played, wwcd, place, kills, bonus = 0], i) => {
+      const rw = `${where}, standings line ${i + 1}`;
+      if (!name || names.has(name)) throw new Error(`${rw}: team ka naam khaali ya do baar hai`);
+      names.add(name);
+      for (const [k, v] of [['matches', played], ['WWCD', wwcd], ['place points', place], ['kill points', kills], ['bonus', bonus]])
+        if (!Number.isInteger(v) || v < 0) throw new Error(`${rw} (${name}): ${k} ek number hona chahiye`);
+      return { name, played, wwcd, place, kills, bonus, total: place + kills + bonus, per: [] };
+    }).sort((a, b) => b.total - a.total || b.wwcd - a.wwcd || b.place - a.place || b.kills - a.kills || a.name.localeCompare(b.name));
+    return { ...pt, rows, nMatches: Math.max(...rows.map(r => r.played)), sc, totalsOnly: true, hasBonus: rows.some(r => r.bonus) };
+  }
+  if (!Array.isArray(pt.teams) || !pt.teams.length) throw new Error(`${where}: teams ki list chahiye`);
+  const row = Object.fromEntries(pt.teams.map(n => [n, { name: n, place: 0, kills: 0, wwcd: 0, played: 0, bonus: 0, per: [] }]));
   (pt.matches || []).forEach((m, i) => {
     const mw = `${where}, match ${i + 1}`;
     if (!Array.isArray(m.results)) throw new Error(`${mw}: results list chahiye`);
@@ -251,9 +265,9 @@ function pointsPage(pt) {
   const desc = pt.nMatches
     ? `${pt.title.hi}: ${pt.nMatches} मैच के बाद पूरा पॉइंट्स टेबल। ${leader.name} ${leader.total} पॉइंट्स के साथ सबसे ऊपर।`
     : `${pt.title.hi} का पॉइंट्स टेबल — मैच शुरू होते ही अपडेट होगा।`;
-  const head = `<tr><th>#</th><th class="tm">टीम</th><th>Total</th><th title="चिकन डिनर">WWCD</th><th title="प्लेसमेंट पॉइंट्स">Place</th><th title="किल पॉइंट्स">Kills</th><th title="मैच">M</th></tr>`;
-  const body = pt.rows.map((r, i) => `<tr${i < 3 && pt.nMatches ? ' class="top3"' : ''}><td>${i + 1}</td><td class="tm">${esc(r.name)}</td><td class="tot">${r.total}</td><td>${r.wwcd}</td><td>${r.place}</td><td>${r.kills}</td><td>${r.played}</td></tr>`).join('');
-  const perMatch = pt.nMatches ? `<details class="pmx"><summary>हर मैच का हिसाब</summary><div class="tscroll"><table class="pt small"><tr><th class="tm">टीम</th>${pt.matches.map((m, i) => `<th>M${i + 1}${m.map ? `<br><span>${esc(m.map)}</span>` : ''}</th>`).join('')}</tr>${pt.rows.map(r => `<tr><td class="tm">${esc(r.name)}</td>${pt.matches.map((_, i) => r.per[i] ? `<td>#${r.per[i].pos}<br><b>${r.per[i].pts}</b></td>` : '<td>–</td>').join('')}</tr>`).join('')}</table></div></details>` : '';
+  const head = `<tr><th>#</th><th class="tm">टीम</th><th>Total</th><th title="चिकन डिनर">WWCD</th><th title="प्लेसमेंट पॉइंट्स">Place</th><th title="किल पॉइंट्स">Kills</th>${pt.hasBonus ? '<th title="पिछले स्टेज से मिले बोनस पॉइंट्स">Bonus</th>' : ''}<th title="मैच">M</th></tr>`;
+  const body = pt.rows.map((r, i) => `<tr${i < 3 && pt.nMatches ? ' class="top3"' : ''}><td>${i + 1}</td><td class="tm">${esc(r.name)}</td><td class="tot">${r.total}</td><td>${r.wwcd}</td><td>${r.place}</td><td>${r.kills}</td>${pt.hasBonus ? `<td>${r.bonus ? '+' + r.bonus : 0}</td>` : ''}<td>${r.played}</td></tr>`).join('');
+  const perMatch = pt.nMatches && !pt.totalsOnly ? `<details class="pmx"><summary>हर मैच का हिसाब</summary><div class="tscroll"><table class="pt small"><tr><th class="tm">टीम</th>${pt.matches.map((m, i) => `<th>M${i + 1}${m.map ? `<br><span>${esc(m.map)}</span>` : ''}</th>`).join('')}</tr>${pt.rows.map(r => `<tr><td class="tm">${esc(r.name)}</td>${pt.matches.map((_, i) => r.per[i] ? `<td>#${r.per[i].pos}<br><b>${r.per[i].pts}</b></td>` : '<td>–</td>').join('')}</tr>`).join('')}</table></div></details>` : '';
   const ord = n => n + (n === 1 ? 'st' : n === 2 ? 'nd' : n === 3 ? 'rd' : 'th');
   const scoring = `<p class="note">स्कोरिंग: ${pt.sc.place.map((v, i) => `${ord(i + 1)} ${v}`).join(', ')}, हर किल ${pt.sc.kill} पॉइंट। बराबरी पर: ज़्यादा WWCD, फिर प्लेसमेंट पॉइंट्स, फिर किल्स।</p>`;
   return shell(title, desc, `/points/${pt.id}.html`, `<div class="art wide">
@@ -263,7 +277,7 @@ function pointsPage(pt) {
   <p class="dek">${pt.nMatches ? `${pt.nMatches} मैच के बाद` : 'मैच अभी शुरू नहीं हुए'}${pt.note ? ` · ${esc(pt.note)}` : ''}</p>
   <div class="meta">अपडेट: <time datetime="${pt.updated}">${fmt(pt.updated, 'hi')}</time>${pt.source ? ` · स्रोत: ${esc(pt.source)}` : ''}</div>
   <div class="tscroll"><table class="pt">${head}${body}</table></div>
-  ${scoring}
+  ${pt.totalsOnly ? `<p class="note">Total = प्लेसमेंट पॉइंट्स + किल पॉइंट्स${pt.hasBonus ? ' + बोनस' : ''}। बराबरी पर: ज़्यादा WWCD, फिर प्लेसमेंट पॉइंट्स, फिर किल्स।</p>` : scoring}
   ${perMatch}
 </div>`, { '@context': 'https://schema.org', '@type': 'WebPage', name: title, description: desc, inLanguage: 'hi', dateModified: pt.updated + 'T00:00:00+05:30' });
 }

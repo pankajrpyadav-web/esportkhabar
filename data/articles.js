@@ -19,6 +19,7 @@ window.GAMES = {
   lol:      { name: "League of Legends", color: "#0ac8b9" },
   dota2:    { name: "Dota 2",            color: "#c23c2a" },
   mobile:   { name: "Mobile Legends",    color: "#3a7bff" },
+  pubgm:    { name: "PUBG Mobile",       color: "#2fb37c" },
   other:    { name: "Other",             color: "#7a7f8c" }
 };
 
