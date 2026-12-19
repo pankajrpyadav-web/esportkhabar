@@ -28,27 +28,117 @@ window.ARTICLES = [
     id: "google-play-arena-bgmi-lan-final-preview", region: "india", game: "bgmi", date: "2026-12-19", featured: true,
     author: { hi: "इंडिया डेस्क", en: "India Desk" },
     hi: {
-      title: "Google Play Arena BGMI: Revenant XSpark 114 पॉइंट्स के साथ आगे, फ़ैसला 20 दिसंबर को मुंबई LAN में",
-      summary: "ऑनलाइन फ़ाइनल्स के दो दिन और 12 मैच के बाद Revenant XSpark टॉप पर है। आख़िरी छह मैच रविवार को मुकेश मिल्स में होंगे।",
+      title: "Google Play Arena BGMI LAN फ़िनाले 20 दिसंबर को: Revenant XSpark 114 पॉइंट्स के साथ टॉप पर",
+      summary: "12 ऑनलाइन मैच के बाद Revenant XSpark, Orangutan से 9 पॉइंट्स आगे है। ख़िताब का फ़ैसला मुंबई के मुकेश मिल्स में होने वाले आख़िरी 6 मैच से होगा।",
       body: [
-        "Google Play Arena BGMI 2026 के ग्रैंड फ़ाइनल्स का आख़िरी दिन रविवार, 20 दिसंबर को मुंबई के कोलाबा में मुकेश मिल्स में ऑफ़लाइन खेला जाएगा। इस दिन छह मैच होंगे और ₹28 लाख दांव पर हैं।",
-        "पहले दो दिन के 12 मैच के बाद Revenant XSpark 114 पॉइंट्स और तीन चिकन डिनर के साथ पहले नंबर पर है। Orangutan 105 पॉइंट्स के साथ दूसरे और Team Soul 98 पॉइंट्स के साथ तीसरे स्थान पर है।",
-        "टॉप पाँच में Team Outrage (84) और Nebula Esports (83) भी हैं। उनके ठीक पीछे 4TR (82) और Genesis (75) हैं। MS धोनी की टीम Mahi Clutchers 71 पॉइंट्स के साथ आठवें स्थान पर है।",
-        "GodLike 65 पॉइंट्स के साथ 11वें नंबर पर है। हाल ही में Gladiators का रोस्टर साइन करने वाली Team Apex Gaming 43 पॉइंट्स के साथ सबसे नीचे 16वें स्थान पर है।",
-        "कोई टीम बाहर नहीं हुई है, इसलिए सभी 16 टीमें आख़िरी दिन खेलेंगी। Revenant XSpark की बढ़त सिर्फ़ 9 पॉइंट्स की है, यानी एक अच्छा चिकन डिनर तस्वीर बदल सकता है।",
-        "स्रोत: Sportskeeda, esportstats.in"
+        "Google Play Arena BGMI 2026 का चैंपियन रविवार, 20 दिसंबर को तय होगा। NODWIN Gaming और Google Play के इस टूर्नामेंट के ग्रैंड फ़ाइनल्स में 16 टीमें कुल 18 मैच खेल रही हैं। इनमें से 12 मैच 15 और 16 दिसंबर को ऑनलाइन हो चुके हैं, और आख़िरी 6 मैच मुंबई के कोलाबा स्थित मुकेश मिल्स में LAN पर होंगे।",
+        "12 मैच के बाद Revenant XSpark (RNTX) 114 पॉइंट्स और 3 चिकन डिनर के साथ पहले नंबर पर है। Orangutan 105 पॉइंट्स के साथ दूसरे और Team SouL 98 पॉइंट्स के साथ तीसरे स्थान पर है। इसके बाद Team Outrage (84), Nebula Esports (83) और 4TR Official (82) हैं।",
+        "पहले दिन का सबसे बड़ा नाम Revenant XSpark रहा, जिसने Erangel पर लगातार दो मैच (तीसरा और चौथा) जीते। बाक़ी मैच Thunder Hawks, 4TR Official, Mahi Clutchers और Team AX के नाम रहे। MS धोनी की टीम Mahi Clutchers अभी 71 पॉइंट्स के साथ आठवें स्थान पर है।",
+        "बड़ी टीमों में GodLike Esports की शुरुआत ख़राब रही। 12 मैच में एक भी चिकन डिनर न मिलने से टीम 65 पॉइंट्स के साथ 11वें स्थान पर है। Gladiators Esports का रोस्टर ख़रीदने वाली Team Apex Gaming 43 पॉइंट्स के साथ सबसे नीचे है।",
+        "रेस अभी खुली है। ज़्यादातर BGMI टूर्नामेंट्स में एक चिकन डिनर पर 10 प्लेसमेंट पॉइंट्स और हर किल पर एक पॉइंट मिलता है, यानी एक अच्छा मैच ही 20 से ज़्यादा पॉइंट्स दिला सकता है। ऐसे में 6 मैच में 9 पॉइंट्स का अंतर आसानी से पलट सकता है। ख़ासकर Orangutan और Team SouL के पास LAN पर वापसी का पूरा मौक़ा है।",
+        "रिपोर्ट्स के मुताबिक़ BGMI का कुल प्राइज़ पूल ₹28 लाख है और विजेता को ₹10 लाख मिलेंगे। हालाँकि आयोजकों ने अभी पूरा बँटवारा आधिकारिक तौर पर जारी नहीं किया है। मैच NODWIN Gaming के YouTube चैनल पर लाइव दिखाए जाएँगे।",
+        "पूरा पॉइंट्स टेबल (सभी 16 टीमें, WWCD, प्लेसमेंट और किल पॉइंट्स): esportkhabar.com/points/google-play-arena-bgmi-2026.html",
+        "स्रोत: TalkEsport, Sportsdunia, The Gaming Diary (NODWIN Gaming के प्रसारण पर आधारित कवरेज)"
       ]
     },
     en: {
-      title: "Google Play Arena BGMI: Revenant XSpark lead on 114 points ahead of the December 20 LAN decider in Mumbai",
-      summary: "After two online days and 12 matches, Revenant XSpark are on top. The last six matches are on Sunday at Mukesh Mills.",
+      title: "Google Play Arena BGMI LAN final on December 20: Revenant XSpark lead on 114 points",
+      summary: "After 12 online matches, Revenant XSpark are nine points clear of Orangutan. The last six matches at Mukesh Mills, Mumbai, decide the title.",
       body: [
-        "The final day of the Google Play Arena BGMI 2026 Grand Finals will be played offline at Mukesh Mills in Colaba, Mumbai, on Sunday, December 20. Six matches remain, with ₹28 lakh at stake.",
-        "After the first two days and 12 matches, Revenant XSpark lead with 114 points and three Chicken Dinners. Orangutan are second on 105 and Team Soul third on 98.",
-        "Team Outrage (84) and Nebula Esports (83) complete the top five, just ahead of 4TR (82) and Genesis (75). MS Dhoni's Mahi Clutchers are eighth on 71 points.",
-        "GodLike sit 11th on 65 points. Team Apex Gaming, who have just signed the former Gladiators roster, are last of 16 with 43 points.",
-        "No team has been eliminated, so all 16 play on the final day. Revenant XSpark's lead is only nine points, so one strong Chicken Dinner can change the picture.",
-        "Source: Sportskeeda, esportstats.in"
+        "The Google Play Arena BGMI 2026 champion will be decided on Sunday, December 20. Sixteen teams are playing 18 matches in the Grand Finals run by NODWIN Gaming and Google Play: 12 were played online on December 15 and 16, and the final six are on LAN at Mukesh Mills in Colaba, Mumbai.",
+        "Revenant XSpark (RNTX) top the table after 12 matches with 114 points and three chicken dinners. Orangutan are second on 105 and Team SouL third on 98, followed by Team Outrage (84), Nebula Esports (83) and 4TR Official (82).",
+        "Revenant XSpark set the pace on Day 1 by winning back-to-back matches on Erangel (games three and four). The other Day 1 wins went to Thunder Hawks, 4TR Official, Mahi Clutchers and Team AX. MS Dhoni's club Mahi Clutchers sit eighth on 71 points.",
+        "GodLike Esports have had a rough event so far: no chicken dinner in 12 matches leaves them 11th on 65 points. Team Apex Gaming, who signed the Gladiators Esports roster before the event, are last on 43.",
+        "The title is still open. Most BGMI events award 10 placement points for a chicken dinner plus a point per kill, so one strong match can be worth 20-plus points and a nine-point gap can disappear over six matches, and Orangutan and Team SouL both have a real shot on LAN.",
+        "Reports put the BGMI prize pool at ₹28 lakh with ₹10 lakh for the winner, though the organisers have not published an official breakdown. The matches stream on NODWIN Gaming's YouTube channel.",
+        "Full points table (all 16 teams, WWCD, placement and kill points): esportkhabar.com/points/google-play-arena-bgmi-2026.html",
+        "Sources: TalkEsport, Sportsdunia, The Gaming Diary (coverage based on NODWIN Gaming's broadcast)"
+      ]
+    }
+  },
+  {
+    id: "s8ul-wins-google-play-arena-free-fire-2026", region: "india", game: "freefire", date: "2026-12-19",
+    author: { hi: "इंडिया डेस्क", en: "India Desk" },
+    hi: {
+      title: "S8UL ने जीता Google Play Arena Free Fire 2026, GodLike सिर्फ़ 3 पॉइंट्स से चूका",
+      summary: "मुंबई के मुकेश मिल्स में 18 मैच के फ़ाइनल के बाद S8UL Esports 293 पॉइंट्स के साथ चैंपियन बनी और ₹6.5 लाख का पहला इनाम जीता।",
+      body: [
+        "S8UL Esports, Google Play Arena Free Fire 2026 की चैंपियन बन गई है। 19 दिसंबर को मुंबई के मुकेश मिल्स में खेले गए LAN फ़िनाले के बाद टीम 18 मैच में 293 पॉइंट्स के साथ पहले नंबर पर रही।",
+        "मुक़ाबला आख़िरी मैच तक बेहद क़रीबी रहा। GodLike Esports 290 पॉइंट्स के साथ सिर्फ़ 3 पॉइंट्स पीछे दूसरे स्थान पर रही, जबकि iQOO OG x Elite 287 पॉइंट्स के साथ तीसरे नंबर पर रही। MS धोनी की टीम Mahi Clutchers 258 पॉइंट्स लेकर चौथे स्थान पर रही।",
+        "S8UL की जीत की सबसे बड़ी वजह उसकी आक्रामक खेल शैली रही। टीम के 293 में से 189 पॉइंट्स किल्स से आए और 104 प्लेसमेंट से। पूरे फ़ाइनल में S8UL को सिर्फ़ एक Booyah मिला, यानी टीम ने मैच जीतने से ज़्यादा लगातार किल्स और अच्छी पोज़ीशन पर भरोसा किया।",
+        "जीत के साथ S8UL को ₹6.5 लाख का पहला इनाम मिला। Free Fire का कुल प्राइज़ पूल ₹21 लाख था। S8UL के विनिंग पोस्टर में Troll, Noor, Jack, Prinzx और Bunny के नाम हैं।",
+        "यह टूर्नामेंट Google Play और NODWIN Gaming के Google Play Arena का हिस्सा था, जिसमें S8UL, GodLike, Orangutan, Revenant XSpark, Team Apex Gaming और Mahi Clutchers जैसे पार्टनर क्लब अलग-अलग गेम्स में खेल रहे हैं। Arena का BGMI फ़िनाले 20 दिसंबर को इसी वेन्यू पर होगा।",
+        "स्रोत: TalkEsport, Sportskeeda, Liquipedia; S8UL Esports का आधिकारिक X पोस्ट"
+      ]
+    },
+    en: {
+      title: "S8UL win Google Play Arena Free Fire 2026, GodLike miss out by three points",
+      summary: "S8UL Esports finished the 18-match final at Mukesh Mills, Mumbai, on 293 points and took the ₹6.5 lakh first prize.",
+      body: [
+        "S8UL Esports are the Google Play Arena Free Fire 2026 champions. After the LAN finale at Mukesh Mills in Mumbai on December 19, they topped the 18-match final with 293 points.",
+        "It went down to the wire. GodLike Esports finished second on 290, just three points back, and iQOO OG x Elite were third on 287. MS Dhoni's Mahi Clutchers came fourth with 258.",
+        "S8UL won it with aggression: 189 of their 293 points came from eliminations and 104 from placement. They took only one Booyah in the whole final, relying on steady kills and good positions rather than match wins.",
+        "The win is worth ₹6.5 lakh from a ₹21 lakh Free Fire prize pool. S8UL's champions poster lists Troll, Noor, Jack, Prinzx and Bunny.",
+        "The event is part of Google Play Arena, run by Google Play and NODWIN Gaming, where partner clubs including S8UL, GodLike, Orangutan, Revenant XSpark, Team Apex Gaming and Mahi Clutchers compete across several games. The Arena's BGMI finale is at the same venue on December 20.",
+        "Sources: TalkEsport, Sportskeeda, Liquipedia; S8UL Esports' official X post"
+      ]
+    }
+  },
+  {
+    id: "bgmi-4-8-update-release-date", region: "india", game: "bgmi", date: "2026-12-19",
+    author: { hi: "इंडिया डेस्क", en: "India Desk" },
+    hi: {
+      title: "BGMI 4.8 अपडेट कब आएगा? रिलीज़ डेट, मौजूदा सीज़न और ज़रूरी बातें",
+      summary: "KRAFTON India ने अभी BGMI 4.8 की तारीख़ घोषित नहीं की है। पिछले अपडेट्स के पैटर्न के हिसाब से यह जनवरी 2027 के मध्य के आसपास आ सकता है।",
+      body: [
+        "BGMI खिलाड़ियों के बीच इस वक़्त सबसे बड़ा सवाल है कि 4.8 अपडेट कब आएगा। सीधा जवाब: KRAFTON India ने अभी तक BGMI 4.8 की आधिकारिक रिलीज़ डेट घोषित नहीं की है।",
+        "BGMI का मौजूदा वर्ज़न 4.7 है, जो 18 नवंबर 2026 को आया था। इसका सीज़न, जिसमें Arctic Chronicles और Erangel Subzero शामिल हैं, 18 जनवरी 2027 तक चलेगा। आमतौर पर नया अपडेट मौजूदा सीज़न ख़त्म होने के आसपास आता है।",
+        "पिछले अपडेट्स का पैटर्न देखें तो BGMI का बड़ा अपडेट PUBG Mobile के अपडेट के लगभग एक हफ़्ते बाद आता है। PUBG Mobile 4.8 का बीटा वर्ज़न आ चुका है और उसका अपडेट जनवरी 2027 में आने की उम्मीद है। इसी आधार पर BGMI 4.8 के जनवरी 2027 के मध्य के आसपास आने का अनुमान है। ध्यान रहे, यह सिर्फ़ अनुमान है, घोषणा नहीं।",
+        "KRAFTON India आमतौर पर अपडेट से कुछ दिन पहले BGMI की आधिकारिक वेबसाइट और सोशल मीडिया पर तारीख़ और समय बताता है। अपडेट एक साथ नहीं, बल्कि हिस्सों में आता है: पहले कुछ प्रतिशत Android यूज़र्स को, फिर सबको। iPhone पर अपडेट आमतौर पर एक बार में आता है।",
+        "एक ज़रूरी सावधानी: अपडेट सिर्फ़ Google Play Store, App Store या BGMI की आधिकारिक वेबसाइट से ही डाउनलोड करें। सोशल मीडिया पर \"4.8 APK\" के नाम से घूमने वाले लिंक से अकाउंट बैन या फ़ोन में मालवेयर का ख़तरा रहता है।",
+        "जैसे ही KRAFTON India तारीख़ घोषित करेगा, हम इस लेख को अपडेट करेंगे।",
+        "स्रोत: TalkEsport (BGMI अपडेट्स पेज), पिछले BGMI अपडेट्स की आधिकारिक रोलआउट घोषणाएँ"
+      ]
+    },
+    en: {
+      title: "BGMI 4.8 update release date: when is it coming?",
+      summary: "KRAFTON India has not announced a date for BGMI 4.8 yet. Going by past updates, it is likely around mid-January 2027.",
+      body: [
+        "The big question for BGMI players right now is when the 4.8 update will arrive. The short answer: KRAFTON India has not announced an official BGMI 4.8 release date yet.",
+        "The current version is BGMI 4.7, released on November 18, 2026. Its season, including Arctic Chronicles and Erangel Subzero, runs until January 18, 2027, and new updates usually land around the end of a season.",
+        "BGMI's major updates typically follow PUBG Mobile's by about a week. The PUBG Mobile 4.8 beta is already out and that update is expected in January 2027, which puts BGMI 4.8 around mid-January 2027. That is an estimate based on the pattern, not an announcement.",
+        "KRAFTON India normally confirms the date and time a few days ahead on the official BGMI website and social channels. Updates roll out in stages on Android, starting with a share of users before reaching everyone, while iPhone usually gets it all at once.",
+        "One warning: download updates only from the Google Play Store, the App Store or BGMI's official website. \"4.8 APK\" links shared on social media can get your account banned or put malware on your phone.",
+        "We will update this article as soon as KRAFTON India announces the date.",
+        "Sources: TalkEsport (BGMI updates page), official rollout announcements for previous BGMI updates"
+      ]
+    }
+  },
+  {
+    id: "riot-bans-2-5-million-valorant-accounts-2026", region: "international", game: "valorant", date: "2026-12-19",
+    author: { hi: "ग्लोबल डेस्क", en: "Global Desk" },
+    hi: {
+      title: "Valorant में 2026 में करीब 25 लाख अकाउंट बैन, Riot ने बताया अब तक का सबसे बड़ा आँकड़ा",
+      summary: "चीटिंग, बूस्टिंग, स्मर्फिंग और स्ट्रीम स्नाइपिंग के लिए इस साल रिकॉर्ड बैन हुए। 2027 में Riot का निशाना AI वाले चीट्स पर होगा।",
+      body: [
+        "Riot Games ने बताया है कि 2026 में Valorant के करीब 25 लाख (2.5 मिलियन) अकाउंट बैन किए गए। Riot की एंटी-चीट टीम Vanguard के मुताबिक़ यह किसी एक साल का अब तक का सबसे बड़ा आँकड़ा है। ये आँकड़े 16 दिसंबर को जारी किए गए।",
+        "बैन चार तरह की गड़बड़ियों के लिए हुए: चीटिंग, बूस्टिंग, स्मर्फिंग और स्ट्रीम स्नाइपिंग। Riot ने यह नहीं बताया कि किस वजह से कितने अकाउंट बैन हुए। कंपनी के मुताबिक़ चीट इस्तेमाल करने वाले खिलाड़ी औसतन 9 से कम मैच खेल पाए, उसके बाद पकड़े गए।",
+        "इस साल का सबसे बड़ा बदलाव बूस्टिंग के ख़िलाफ़ रहा। Vanguard अब अंदाज़ा लगा सकता है कि कीबोर्ड पर बैठा खिलाड़ी कितना स्किल वाला है। अगर किसी अकाउंट को कोई और चला रहा है, तो सिस्टम उसे पकड़ लेता है। जुलाई 2026 में यह सिस्टम League of Legends से Valorant में आया। Riot के मुताबिक़ दोनों गेम्स के रैंक्ड में रोज़ करीब 9% अकाउंट उनके असली मालिक नहीं, कोई और चला रहा था।",
+        "2027 के लिए Riot ने AI पर आधारित चीट्स को निशाना बनाने की बात कही है। इसमें वो टूल्स शामिल हैं जो खिलाड़ी के PC पर मैच का विश्लेषण करते हैं, और AI से ख़ुद निशाना साधने वाले एमबॉट्स भी। इसके लिए VanNet नाम का सिस्टम बन रहा है, जो रीप्ले डेटा से इंसानी और मशीनी इनपुट में फ़र्क़ पहचानेगा। इसकी लॉन्च डेट अभी तय नहीं है।",
+        "भारतीय खिलाड़ियों के लिए सीधी सलाह: दूसरों से अकाउंट न ख़रीदें, अपना अकाउंट किसी को रैंक बढ़ाने के लिए न दें, और \"रैंक बूस्ट\" बेचने वालों से दूर रहें। ख़रीदे गए या बिना असली मालिक वाले अकाउंट सीधे बैन हो सकते हैं।",
+        "स्रोत: Riot Games (Vanguard टीम के आँकड़े), Strafe Esports, TalkEsport, Dot Esports"
+      ]
+    },
+    en: {
+      title: "Riot banned nearly 2.5 million Valorant accounts in 2026, a record year",
+      summary: "Cheating, boosting, smurfing and stream sniping drove the highest annual ban count yet. In 2027, Riot is going after AI-powered cheats.",
+      body: [
+        "Riot Games says it banned nearly 2.5 million Valorant accounts in 2026, the highest yearly total its Vanguard anti-cheat team has recorded. The figures were released on December 16.",
+        "The bans covered four kinds of abuse: cheating, boosting, smurfing and stream sniping. Riot did not break the total down by offence. It said cheaters lasted fewer than nine matches on average before being banned.",
+        "The biggest shift this year was against boosting. Vanguard can now estimate the skill of the person at the keyboard and flag accounts being played by someone else. The system came to Valorant from League of Legends in July 2026, and Riot says about 9% of daily ranked accounts across the two games were being piloted by someone other than their owner.",
+        "For 2027, Riot plans to target AI-based cheats, including tools that analyse matches on a player's PC and aimbots that adjust aim automatically. It is building a system called VanNet that uses replay data to tell human input from automated input. There is no launch date yet.",
+        "Simple advice for players in India: don't buy accounts, don't hand your account to anyone to raise your rank, and stay away from sellers of \"rank boosts\". Bought or ownerless accounts can be banned outright.",
+        "Sources: Riot Games (Vanguard team figures), Strafe Esports, TalkEsport, Dot Esports"
       ]
     }
   },
@@ -59,22 +149,22 @@ window.ARTICLES = [
       title: "Team Apex Gaming ने Gladiators Esports का BGMI रोस्टर साइन किया, Destro बने मेंटर",
       summary: "BMSD 2026 के रनर-अप रहे Neyo, AquaNox, Justin और DeltaPG अब जोनाथन के साथ खेलेंगे। Robin कोच बने रहेंगे।",
       body: [
-        "Team Apex Gaming (TAG) ने 14 दिसंबर को Gladiators Esports का पूरा BGMI रोस्टर साइन कर लिया। टीम में IGL नमन \"Neyo\" आदियानी, हर्ष \"AquaNox\" राव, जस्टिन नादर और पार्थ \"DeltaPG\" गर्ग हैं। पाँचवें खिलाड़ी TAG के फ़ाउंडर जोनाथन अमराल हैं, जिन्होंने GodLike छोड़ने के बाद अप्रैल में यह संगठन शुरू किया था।",
+        "Team Apex Gaming (TAG) ने 14 दिसंबर को Gladiators Esports का BGMI रोस्टर साइन करने का ऐलान किया। टीम में IGL नमन \"Neyo\" आदियानी, हर्ष \"AquaNox\" राव, जस्टिन नादर और पार्थ \"DeltaPG\" गर्ग हैं। पाँचवें खिलाड़ी TAG के फ़ाउंडर जोनाथन अमराल हैं, जिन्होंने GodLike छोड़ने के बाद अप्रैल में यह संगठन शुरू किया था।",
         "Gladiators के पूर्व कप्तान अम्मार \"Destro\" ख़ान टीम के मेंटर होंगे, और रॉबिन सिंह शेखावत कोच बने रहेंगे।",
-        "यह रोस्टर 2026 में अच्छी फ़ॉर्म में था। अक्टूबर में हैदराबाद में हुए BMSD 2026 में टीम 141 पॉइंट्स के साथ दूसरे स्थान पर रही, विजेता iQOO SouL से 14 पॉइंट्स पीछे। BMIC में टीम 144 पॉइंट्स के साथ चौथे स्थान पर रही।",
-        "TAG ने BMSD और CEGC 2026 में ख़राब प्रदर्शन के बाद अपने पिछले खिलाड़ियों से नाता तोड़ा था। नई टीम की शुरुआत भी मुश्किल रही है: Google Play Arena के ग्रैंड फ़ाइनल्स में दो दिन बाद TAG 43 पॉइंट्स के साथ 16वें यानी आख़िरी स्थान पर है।",
-        "स्रोत: Sportskeeda, TalkEsport, SportsAdda"
+        "यह रोस्टर 2026 में अच्छी फ़ॉर्म में था। 18 अक्टूबर को हैदराबाद में हुए BMSD 2026 में टीम 141 पॉइंट्स के साथ दूसरे स्थान पर रही, विजेता iQOO SouL से 14 पॉइंट्स पीछे। इसके बाद BMIC 2026 में टीम चौथे स्थान पर रही और PMGC का टिकट सिर्फ़ 5 पॉइंट्स से चूक गई।",
+        "TAG ने लगातार ख़राब नतीजों के बाद अपने पिछले खिलाड़ियों से नाता तोड़ा था। नई टीम की शुरुआत भी मुश्किल रही है: Google Play Arena के ग्रैंड फ़ाइनल्स में दो दिन बाद TAG 43 पॉइंट्स के साथ 16वें यानी आख़िरी स्थान पर है।",
+        "स्रोत: TalkEsport, Sportskeeda, SportsAdda, Outlook Respawn"
       ]
     },
     en: {
       title: "Team Apex Gaming sign Gladiators Esports' BGMI roster, Destro becomes mentor",
       summary: "BMSD 2026 runners-up Neyo, AquaNox, Justin and DeltaPG will now play alongside Jonathan, with Robin staying on as coach.",
       body: [
-        "Team Apex Gaming (TAG) signed the former Gladiators Esports BGMI roster on December 14. The lineup is IGL Naman \"Neyo\" Adiani, Harsh \"AquaNox\" Rao, Justin Nadar and Parth \"DeltaPG\" Garg. The fifth player is TAG founder Jonathan Amaral, who launched the organisation in April after leaving GodLike.",
+        "Team Apex Gaming (TAG) announced the signing of the former Gladiators Esports BGMI roster on December 14. The lineup is IGL Naman \"Neyo\" Adiani, Harsh \"AquaNox\" Rao, Justin Nadar and Parth \"DeltaPG\" Garg. The fifth player is TAG founder Jonathan Amaral, who launched the organisation in April after leaving GodLike.",
         "Former Gladiators captain Ammar \"Destro\" Khan joins as mentor, and Robin Singh Shekhawat stays on as coach.",
-        "The roster had a strong 2026. At BMSD 2026 in Hyderabad in October it finished second on 141 points, 14 behind champions iQOO SouL, and it placed fourth at BMIC with 144 points.",
-        "TAG had parted ways with its previous players after poor runs at BMSD and CEGC 2026. The new team's start has been hard: after two days of the Google Play Arena Grand Finals, TAG are 16th and last with 43 points.",
-        "Source: Sportskeeda, TalkEsport, SportsAdda"
+        "The roster had a strong 2026. At BMSD 2026 in Hyderabad on October 18 it finished second on 141 points, 14 behind champions iQOO SouL, then placed fourth at BMIC 2026, missing a PMGC spot by five points.",
+        "TAG had parted ways with its previous players after a run of poor results. The new team's start has been hard: after two days of the Google Play Arena Grand Finals, TAG are 16th and last with 43 points.",
+        "Sources: TalkEsport, Sportskeeda, SportsAdda, Outlook Respawn"
       ]
     }
   },

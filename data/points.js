@@ -24,6 +24,31 @@
 
 window.POINTS = [
   {
+    id: "google-play-arena-bgmi-2026", game: "bgmi", live: true,
+    title: { hi: "Google Play Arena BGMI 2026 ग्रैंड फ़ाइनल्स", en: "Google Play Arena BGMI 2026 Grand Finals" },
+    updated: "2026-12-19",
+    note: "12 ऑनलाइन मैच (15-16 दिसंबर) के बाद। आख़िरी 6 मैच 20 दिसंबर को मुकेश मिल्स, मुंबई में LAN पर",
+    source: "The Gaming Diary, TalkEsport, Sportstiger (NODWIN Gaming के प्रसारण पर आधारित)",
+    standings: [
+      ["Revenant XSpark", 12, 3, 42, 72],
+      ["Orangutan", 12, 1, 38, 67],
+      ["Team SouL", 12, 1, 38, 60],
+      ["Team Outrage", 12, 1, 23, 61],
+      ["Nebula Esports", 12, 1, 30, 53],
+      ["4TR Official", 12, 1, 23, 59],
+      ["Genesis Esports", 12, 0, 24, 51],
+      ["Mahi Clutchers", 12, 1, 26, 45],
+      ["Thunder Hawks", 12, 1, 22, 47],
+      ["Team AX", 12, 1, 22, 45],
+      ["GodLike Esports", 12, 0, 17, 48],
+      ["Team OK", 12, 0, 20, 41],
+      ["iQOO 8Bit", 12, 1, 16, 44],
+      ["Vasista Esports", 12, 0, 19, 31],
+      ["GoSolo Epigrotive Gaming", 12, 0, 11, 38],
+      ["Team Apex Gaming", 12, 0, 13, 30]
+    ]
+  },
+  {
     id: "cegc-2026-grand-finals-smashdown", game: "bgmi", live: false,
     title: { hi: "CEGC 2026 ग्रैंड फ़ाइनल्स 2 (The Smashdown)", en: "CEGC 2026 Grand Finals 2 (The Smashdown)" },
     updated: "2026-12-13",
