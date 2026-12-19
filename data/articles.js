@@ -25,6 +25,112 @@ window.GAMES = {
 
 window.ARTICLES = [
   {
+    id: "google-play-arena-bgmi-lan-final-preview", region: "india", game: "bgmi", date: "2026-12-19", featured: true,
+    author: { hi: "इंडिया डेस्क", en: "India Desk" },
+    hi: {
+      title: "Google Play Arena BGMI: Revenant XSpark 114 पॉइंट्स के साथ आगे, फ़ैसला 20 दिसंबर को मुंबई LAN में",
+      summary: "ऑनलाइन फ़ाइनल्स के दो दिन और 12 मैच के बाद Revenant XSpark टॉप पर है। आख़िरी छह मैच रविवार को मुकेश मिल्स में होंगे।",
+      body: [
+        "Google Play Arena BGMI 2026 के ग्रैंड फ़ाइनल्स का आख़िरी दिन रविवार, 20 दिसंबर को मुंबई के कोलाबा में मुकेश मिल्स में ऑफ़लाइन खेला जाएगा। इस दिन छह मैच होंगे और ₹28 लाख दांव पर हैं।",
+        "पहले दो दिन के 12 मैच के बाद Revenant XSpark 114 पॉइंट्स और तीन चिकन डिनर के साथ पहले नंबर पर है। Orangutan 105 पॉइंट्स के साथ दूसरे और Team Soul 98 पॉइंट्स के साथ तीसरे स्थान पर है।",
+        "टॉप पाँच में Team Outrage (84) और Nebula Esports (83) भी हैं। उनके ठीक पीछे 4TR (82) और Genesis (75) हैं। MS धोनी की टीम Mahi Clutchers 71 पॉइंट्स के साथ आठवें स्थान पर है।",
+        "GodLike 65 पॉइंट्स के साथ 11वें नंबर पर है। हाल ही में Gladiators का रोस्टर साइन करने वाली Team Apex Gaming 43 पॉइंट्स के साथ सबसे नीचे 16वें स्थान पर है।",
+        "कोई टीम बाहर नहीं हुई है, इसलिए सभी 16 टीमें आख़िरी दिन खेलेंगी। Revenant XSpark की बढ़त सिर्फ़ 9 पॉइंट्स की है, यानी एक अच्छा चिकन डिनर तस्वीर बदल सकता है।",
+        "स्रोत: Sportskeeda, esportstats.in"
+      ]
+    },
+    en: {
+      title: "Google Play Arena BGMI: Revenant XSpark lead on 114 points ahead of the December 20 LAN decider in Mumbai",
+      summary: "After two online days and 12 matches, Revenant XSpark are on top. The last six matches are on Sunday at Mukesh Mills.",
+      body: [
+        "The final day of the Google Play Arena BGMI 2026 Grand Finals will be played offline at Mukesh Mills in Colaba, Mumbai, on Sunday, December 20. Six matches remain, with ₹28 lakh at stake.",
+        "After the first two days and 12 matches, Revenant XSpark lead with 114 points and three Chicken Dinners. Orangutan are second on 105 and Team Soul third on 98.",
+        "Team Outrage (84) and Nebula Esports (83) complete the top five, just ahead of 4TR (82) and Genesis (75). MS Dhoni's Mahi Clutchers are eighth on 71 points.",
+        "GodLike sit 11th on 65 points. Team Apex Gaming, who have just signed the former Gladiators roster, are last of 16 with 43 points.",
+        "No team has been eliminated, so all 16 play on the final day. Revenant XSpark's lead is only nine points, so one strong Chicken Dinner can change the picture.",
+        "Source: Sportskeeda, esportstats.in"
+      ]
+    }
+  },
+  {
+    id: "team-apex-gaming-signs-gladiators-bgmi", region: "india", game: "bgmi", date: "2026-12-19",
+    author: { hi: "इंडिया डेस्क", en: "India Desk" },
+    hi: {
+      title: "Team Apex Gaming ने Gladiators Esports का BGMI रोस्टर साइन किया, Destro बने मेंटर",
+      summary: "BMSD 2026 के रनर-अप रहे Neyo, AquaNox, Justin और DeltaPG अब जोनाथन के साथ खेलेंगे। Robin कोच बने रहेंगे।",
+      body: [
+        "Team Apex Gaming (TAG) ने 14 दिसंबर को Gladiators Esports का पूरा BGMI रोस्टर साइन कर लिया। टीम में IGL नमन \"Neyo\" आदियानी, हर्ष \"AquaNox\" राव, जस्टिन नादर और पार्थ \"DeltaPG\" गर्ग हैं। पाँचवें खिलाड़ी TAG के फ़ाउंडर जोनाथन अमराल हैं, जिन्होंने GodLike छोड़ने के बाद अप्रैल में यह संगठन शुरू किया था।",
+        "Gladiators के पूर्व कप्तान अम्मार \"Destro\" ख़ान टीम के मेंटर होंगे, और रॉबिन सिंह शेखावत कोच बने रहेंगे।",
+        "यह रोस्टर 2026 में अच्छी फ़ॉर्म में था। अक्टूबर में हैदराबाद में हुए BMSD 2026 में टीम 141 पॉइंट्स के साथ दूसरे स्थान पर रही, विजेता iQOO SouL से 14 पॉइंट्स पीछे। BMIC में टीम 144 पॉइंट्स के साथ चौथे स्थान पर रही।",
+        "TAG ने BMSD और CEGC 2026 में ख़राब प्रदर्शन के बाद अपने पिछले खिलाड़ियों से नाता तोड़ा था। नई टीम की शुरुआत भी मुश्किल रही है: Google Play Arena के ग्रैंड फ़ाइनल्स में दो दिन बाद TAG 43 पॉइंट्स के साथ 16वें यानी आख़िरी स्थान पर है।",
+        "स्रोत: Sportskeeda, TalkEsport, SportsAdda"
+      ]
+    },
+    en: {
+      title: "Team Apex Gaming sign Gladiators Esports' BGMI roster, Destro becomes mentor",
+      summary: "BMSD 2026 runners-up Neyo, AquaNox, Justin and DeltaPG will now play alongside Jonathan, with Robin staying on as coach.",
+      body: [
+        "Team Apex Gaming (TAG) signed the former Gladiators Esports BGMI roster on December 14. The lineup is IGL Naman \"Neyo\" Adiani, Harsh \"AquaNox\" Rao, Justin Nadar and Parth \"DeltaPG\" Garg. The fifth player is TAG founder Jonathan Amaral, who launched the organisation in April after leaving GodLike.",
+        "Former Gladiators captain Ammar \"Destro\" Khan joins as mentor, and Robin Singh Shekhawat stays on as coach.",
+        "The roster had a strong 2026. At BMSD 2026 in Hyderabad in October it finished second on 141 points, 14 behind champions iQOO SouL, and it placed fourth at BMIC with 144 points.",
+        "TAG had parted ways with its previous players after poor runs at BMSD and CEGC 2026. The new team's start has been hard: after two days of the Google Play Arena Grand Finals, TAG are 16th and last with 43 points.",
+        "Source: Sportskeeda, TalkEsport, SportsAdda"
+      ]
+    }
+  },
+  {
+    id: "chovy-lck-player-of-the-year-2026", region: "international", game: "lol", date: "2026-12-19",
+    author: { hi: "ग्लोबल डेस्क", en: "Global Desk" },
+    hi: {
+      title: "Chovy पहली बार बने LCK Player of the Year, Gen.G ने पाँच में से चार पोज़िशनल अवॉर्ड जीते",
+      summary: "16 दिसंबर को हुए LCK Awards 2026 में Gen.G के मिड लेनर ने कुल पाँच अवॉर्ड अपने नाम किए।",
+      body: [
+        "Gen.G के मिड लेनर जियोंग जी-हून \"Chovy\" को 16 दिसंबर को हुए सालाना समारोह में LCK 2026 का Player of the Year चुना गया। यह उनके करियर में पहली बार है। इस अवॉर्ड की दौड़ में उन्होंने Zeus (चोई वू-जे) और अपने ही टीममेट Ruler (पार्क जे-ह्योक) को पीछे छोड़ा।",
+        "Chovy ने कुल पाँच अवॉर्ड जीते: Player of the Year, Mid of the Year, All-LCK First Team में जगह, Regular Round MVP और सबसे ज़्यादा Player of the Match।",
+        "पोज़िशनल अवॉर्ड्स में Gen.G का दबदबा रहा। सपोर्ट को छोड़कर बाक़ी सभी पोज़िशन के अवॉर्ड Gen.G के खिलाड़ियों को मिले।",
+        "Gen.G के लिए 2026 घरेलू स्तर पर शानदार रहा। टीम ने इस साल LCK Cup और LCK, दोनों ख़िताब जीते।",
+        "स्रोत: Sheep Esports, The Kukmin Daily, Esports.net"
+      ]
+    },
+    en: {
+      title: "Chovy wins his first LCK Player of the Year as Gen.G take four of five positional awards",
+      summary: "Gen.G's mid laner collected five awards in total at the LCK Awards 2026 on December 16.",
+      body: [
+        "Gen.G mid laner Jeong Ji-hoon \"Chovy\" was named LCK Player of the Year for 2026 at the year-end ceremony on December 16, the first time he has won it. He beat Zeus (Choi Woo-je) and his Gen.G teammate Ruler (Park Jae-hyuk) to the award.",
+        "Chovy won five awards in total: Player of the Year, Mid of the Year, a place on the All-LCK First Team, Regular Round MVP and Most Player of the Match.",
+        "Gen.G dominated the positional awards, winning every role except support.",
+        "It caps a strong domestic year for Gen.G, who won both the LCK Cup and the LCK title in 2026.",
+        "Source: Sheep Esports, The Kukmin Daily, Esports.net"
+      ]
+    }
+  },
+  {
+    id: "cloud9-exits-valorant", region: "international", game: "valorant", date: "2026-12-19",
+    author: { hi: "ग्लोबल डेस्क", en: "Global Desk" },
+    hi: {
+      title: "छह साल बाद Cloud9 ने कॉम्पिटिटिव VALORANT छोड़ा, कहा: नॉन-पार्टनर टीम चलाना आर्थिक रूप से संभव नहीं",
+      summary: "VCT Americas Kickoff 2027 के लिए क्वालिफ़ाई न कर पाने के बाद अमेरिकी संगठन ने टीम बंद की। खिलाड़ी अब फ़्री एजेंट हैं।",
+      body: [
+        "अमेरिकी संगठन Cloud9 ने 4 दिसंबर को कॉम्पिटिटिव VALORANT से हटने का ऐलान किया। CEO और को-फ़ाउंडर जैक एटिएन ने कहा कि बिना पार्टनरशिप वाली टीम चलाना संगठन के लिए \"just isn't financially viable\", यानी आर्थिक रूप से संभव नहीं है।",
+        "Cloud9 2023 से 2026 तक, चार सीज़न VCT Americas पार्टनरशिप प्रोग्राम का हिस्सा रहा। पार्टनर स्लॉट के बिना टीम को क्वालिफ़ायर से जगह बनानी थी, लेकिन वह 2027 VCT Americas Kickoff के लिए क्वालिफ़ाई नहीं कर पाई।",
+        "पाँचों खिलाड़ी और कोच अब दूसरी टीमों से जुड़ने के लिए आज़ाद हैं। एटिएन ने वापसी का रास्ता खुला रखा है: अगर VALORANT ईस्पोर्ट्स का ढाँचा संगठन के लिए आर्थिक रूप से टिकाऊ बनता है, तो Cloud9 लौट सकता है।",
+        "यह फ़ैसला उस दौर में आया है जब Riot VCT 2027 को ज़्यादा खुले क्वालिफ़िकेशन के साथ बढ़ा रहा है। फिर भी नॉन-पार्टनर टीमों के लिए कमाई का सवाल बना हुआ है। भारत में Global Esports भी अक्टूबर में VCT Pacific जीतने के बावजूद ईस्पोर्ट्स छोड़ चुका है।",
+        "स्रोत: Dot Esports, TalkEsport, GameRiv"
+      ]
+    },
+    en: {
+      title: "Cloud9 leave competitive VALORANT after six years, say a non-partnered team isn't financially viable",
+      summary: "The North American organisation shut its team after failing to qualify for VCT Americas Kickoff 2027. The players are now free agents.",
+      body: [
+        "Cloud9 announced on December 4 that it is leaving competitive VALORANT. CEO and co-founder Jack Etienne said running a non-partnered team \"just isn't financially viable\" for the organisation.",
+        "Cloud9 was part of the VCT Americas partnership programme for four seasons, from 2023 to 2026. Without a partner slot, the team had to qualify, and it failed to reach the 2027 VCT Americas Kickoff.",
+        "All five players and the coach are free to join other teams. Etienne left the door open: Cloud9 could return if the VALORANT esports ecosystem becomes financially sustainable for the organisation.",
+        "The exit comes as Riot expands VCT 2027 with more open qualification, while the money question for non-partnered teams remains. In India, Global Esports also left esports in October despite winning VCT Pacific.",
+        "Source: Dot Esports, TalkEsport, GameRiv"
+      ]
+    }
+  },
+  {
     id: "furia-pgl-major-singapore-2026", region: "international", game: "cs2", date: "2026-12-13", featured: true,
     author: { hi: "ग्लोबल डेस्क", en: "Global Desk" },
     hi: {
